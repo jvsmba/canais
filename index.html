@@ -9,6 +9,10 @@
 <meta property="og:title" content="Conheça nossos canais!">
 <meta property="og:description" content="Sistema Martins de Comunicação">
 <meta property="og:image" content="https://jvsmba.github.io/canais/capa.jpg">
+<meta name="description" content="Sistema Martins de Comunicação">
+<meta name="twitter:title" content="Conheça nossos canais!">
+<meta name="twitter:description" content="Sistema Martins de Comunicação">
+<meta name="twitter:image" content="https://jvsmba.github.io/canais/capa.jpg">
 <meta name="theme-color" content="#00246a">
 <script>
 // Aplica o modo escuro antes de desenhar a página (evita o flash azul)
@@ -16,6 +20,8 @@ try { if (localStorage.getItem("escuro") === "1") { document.documentElement.cla
 </script>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#00246a;--fg:#fff;--card:#0b1f52;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -45,6 +51,24 @@ nav svg{width:18px;height:12px;border-radius:2px}
 .redes{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:1.5rem}
 .redes svg{width:18px;height:18px;flex:none}
 .redes a{display:flex;align-items:center;gap:.5rem;min-height:0;padding:.65rem 1.25rem;font-weight:800;--c:#e1306c;border:2px solid var(--c)}
+.legacy{margin:1.25rem 0 0;text-align:center;font-size:.9rem;opacity:.85}
+.legacy a{display:inline-block;vertical-align:middle;min-height:0;padding:.2rem .55rem;margin-left:.35rem;border:1px solid #fff4;border-radius:6px;background:var(--card);font-size:.85rem;font-weight:500;--c:#d3d6dc}
+#lista a{grid-template-columns:4rem 1fr auto}
+#lista a i{align-self:center;padding-right:1rem;font-style:normal;font-size:1.1rem;opacity:.6;transition:transform .2s ease,opacity .2s ease}
+#lista a:hover i,#lista a:focus-visible i{transform:translate(2px,-2px);opacity:1}
+@keyframes entrar{from{opacity:0;transform:translateY(6px)}}
+#lista li{animation:entrar .3s ease backwards}
+@media(prefers-reduced-motion:reduce){#lista li{animation:none}#lista a i{transition:none}}
+.contato{margin:2rem 0 0;text-align:center;font-size:.85rem;opacity:.85}
+.contato a{display:inline-block;min-height:0;vertical-align:middle;margin-left:.35rem;padding:.2rem .4rem;background:transparent;--c:#d3d6dc;overflow-wrap:anywhere}
+.contato a:hover,.contato a:focus-visible{text-decoration:underline}
+footer{margin-top:1.5rem;text-align:center;font-size:.85rem;opacity:.75}
+.legacy a i{display:inline-block;font-style:normal;transition:transform .2s ease}
+.legacy a:hover i,.legacy a:focus-visible i{transform:translate(2px,-2px)}
+nav button:hover{background:#fff3}
+nav button[aria-pressed="true"]:hover{background:#dbe6ff}
+nav button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){nav button,.legacy a i{transition:none}}
 </style>
 </head>
 <body>
@@ -58,16 +82,24 @@ nav svg{width:18px;height:12px;border-radius:2px}
 <h1 id="nome"></h1>
 <p id="bio"></p>
 <ul id="lista"></ul>
+<p class="legacy">
+  <span id="legacy-lbl">Acervo antigo:</span>
+  <a href="https://www.youtube.com/channel/UCj-8dJNzbiwsjsgUYf3lpRw" target="_blank" rel="noopener noreferrer">João Victor - Legacy <i aria-hidden="true">↗</i></a>
+</p>
 <div class="redes">
-<a href="https://www.instagram.com/joaovicx550/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>Instagram</a>
-<a href="https://x.com/joaovicx550" target="_blank" rel="noopener" style="--c:#d3d6dc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h4l12 16h-4zM20 4 4 20"/></svg>X</a>
+<a href="https://www.instagram.com/joaovicx550/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>Instagram</a>
+<a aria-label="X" href="https://x.com/joaovicx550" target="_blank" rel="noopener noreferrer" style="--c:#d3d6dc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h4l12 16h-4zM20 4 4 20"/></svg></a>
 </div>
-<footer style="margin-top:3rem;text-align:center;font-size:.85rem;opacity:.75">© 2026 Sistema Martins de Comunicação</footer>
+<p class="contato">
+  <span id="contato-lbl">Contato:</span>
+  <a href="mailto:joaovicxcontato@gmail.com">joaovicxcontato@gmail.com</a>
+</p>
+<footer>© 2026 Sistema Martins de Comunicação</footer>
 </main>
 <script>
 // EDITE AQUI
 const NOME = "Conheça nossos canais!";
-const BIO = "Sistema Martins de Comunicação.";
+const BIO = "Sistema Martins de Comunicação";
 const CANAIS = [
   // IMAGENS: cada "img" está embutida em Base64. Para usar um arquivo do repositório,
   // troque o texto todo entre aspas pelo nome dele, ex.: img:"joaovic.jpg" (ou .webp)
@@ -81,20 +113,22 @@ document.getElementById("nome").textContent = NOME;
 document.getElementById("bio").textContent = BIO;
 CANAIS.forEach((c,i)=>{
   const li = document.createElement("li"), a = document.createElement("a");
-  if (c.url) { a.href = c.url; a.target = "_blank"; a.rel = "noopener"; } else a.tabIndex = 0;
+  if (c.url) { a.href = c.url; a.target = "_blank"; a.rel = "noopener noreferrer"; } else a.tabIndex = 0;
   a.style.setProperty("--c", CORES[i % CORES.length]);
   const n = document.createElement("b"), t = document.createElement("span"), d = document.createElement("small");
   if (c.img) { const f = document.createElement("img"); f.src = c.img; f.alt = ""; n.append(f); } else n.textContent = i + 1; t.textContent = c.nome; d.textContent = c.desc;
-  if (c.desc !== "Canal no YouTube") t.append(d); a.append(n,t); li.append(a);
+  if (c.desc !== "Canal no YouTube") t.append(d); a.append(n,t);
+  const seta = document.createElement("i"); seta.textContent = "↗"; seta.setAttribute("aria-hidden", "true"); a.append(seta);
+  li.style.animationDelay = (i * 0.05) + "s"; li.append(a);
   document.getElementById("lista").append(li);
 });
 
 // TRADUÇÕES (o texto em português é o original da página)
 const T = {
-  en: {"Meus canais":"My channels","Conheça nossos canais!":"Check out our channels!","Sistema Martins de Comunicação.":"Martins Communication System.","Canal no YouTube":"YouTube channel","Canal principal":"Main channel","Canal de memes e aleatoriedades":"Memes and random stuff","Canal de arquivos, trechos e íntegras":"Archives, clips and full videos"},
-  es: {"Meus canais":"Mis canales","Conheça nossos canais!":"¡Conoce nuestros canales!","Sistema Martins de Comunicação.":"Sistema Martins de Comunicación.","Canal no YouTube":"Canal de YouTube","Canal principal":"Canal principal","Canal de memes e aleatoriedades":"Canal de memes y cosas al azar","Canal de arquivos, trechos e íntegras":"Canal de archivos, fragmentos y videos completos"}
+  en: {"Contato:":"Contact:","Acervo antigo:":"Legacy archive:","Meus canais":"My channels","Conheça nossos canais!":"Check out our channels!","Sistema Martins de Comunicação":"Martins Communication System","Canal no YouTube":"YouTube channel","Canal principal":"Main channel","Canal de memes e aleatoriedades":"Memes and random stuff","Canal de arquivos, trechos e íntegras":"Archives, clips and full videos"},
+  es: {"Contato:":"Contacto:","Acervo antigo:":"Archivo antiguo:","Meus canais":"Mis canales","Conheça nossos canais!":"¡Conoce nuestros canales!","Sistema Martins de Comunicação":"Sistema Martins de Comunicación","Canal no YouTube":"Canal de YouTube","Canal principal":"Canal principal","Canal de memes e aleatoriedades":"Canal de memes y cosas al azar","Canal de arquivos, trechos e íntegras":"Canal de archivos, fragmentos y videos completos"}
 };
-const textos = [...document.querySelectorAll("#nome, #bio, #lista span, #lista small")].map(el => [el.firstChild, el.firstChild.textContent]);
+const textos = [...document.querySelectorAll("#nome, #bio, #lista span, #lista small, #legacy-lbl, #contato-lbl")].map(el => [el.firstChild, el.firstChild.textContent]);
 function idioma(l) {
   textos.forEach(([no, pt]) => no.textContent = (T[l] && T[l][pt]) || pt);
   document.title = (T[l] && T[l]["Meus canais"]) || "Meus canais";
@@ -111,7 +145,8 @@ function rotuloTema() {
   const on = document.documentElement.classList.contains("escuro");
   tema.textContent = on ? "☀️" : "🌙";
   // o rótulo descreve o que o clique faz
-  tema.setAttribute("aria-label", (ROTULOS[lingua] || ROTULOS.pt)[on ? 1 : 0]);
+  tema.title = (ROTULOS[lingua] || ROTULOS.pt)[on ? 1 : 0];
+  tema.setAttribute("aria-label", tema.title);
 }
 function escuro(on) {
   document.documentElement.classList.toggle("escuro", on);
